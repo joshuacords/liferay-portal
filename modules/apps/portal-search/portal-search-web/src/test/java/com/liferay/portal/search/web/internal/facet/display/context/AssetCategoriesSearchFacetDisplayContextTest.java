@@ -87,10 +87,12 @@ public class AssetCategoriesSearchFacetDisplayContextTest
 		assetCategoriesSearchFacetDisplayContextBuilder.setFrequenciesVisible(
 			true);
 		assetCategoriesSearchFacetDisplayContextBuilder.setFrequencyThreshold(
-			0);
+			frequencyThreshold);
+		assetCategoriesSearchFacetDisplayContextBuilder.
+			setLimitResultCountAccuracy(limitResultCountAccuracy);
 		assetCategoriesSearchFacetDisplayContextBuilder.setLocale(
 			LocaleUtil.getDefault());
-		assetCategoriesSearchFacetDisplayContextBuilder.setMaxTerms(0);
+		assetCategoriesSearchFacetDisplayContextBuilder.setMaxTerms(maxTerms);
 		assetCategoriesSearchFacetDisplayContextBuilder.setOrder(order);
 		assetCategoriesSearchFacetDisplayContextBuilder.setParameterName(
 			facet.getFieldId());
@@ -309,6 +311,69 @@ public class AssetCategoriesSearchFacetDisplayContextTest
 		Assert.assertEquals(
 			ListUtil.fromArray(title),
 			assetCategoriesSearchFacetDisplayContext.getVocabularyNames());
+	}
+
+	@Override
+	@Test
+	public void testLimitResultCountAccuracy() throws Exception {
+		limitResultCountAccuracy = true;
+
+		long[] assetCategoryIds = {3L, 4L, 2L, 1L};
+
+		List<TermCollector> termCollectors = _getTermCollectors(
+			assetCategoryIds, new int[] {6, 5, 5, 4});
+
+		for (String order :
+				new String[] {
+					"count:asc", "count:desc", "key:asc", "key:desc"
+				}) {
+
+			_testOrderBy(
+				assetCategoryIds, termCollectors, order,
+				new String[] {"1", "2", "3", "4"}, new int[] {0, 0, 0, 0});
+		}
+
+		frequencyThreshold = 5;
+		maxTerms = 2;
+
+		_testOrderBy(
+			assetCategoryIds, termCollectors, "count:desc",
+			new String[] {"3", "4"}, new int[] {0, 0});
+
+		FacetDisplayContext facetDisplayContext = createFacetDisplayContext(
+			StringPool.BLANK, "count:desc");
+
+		List<BucketDisplayContext> bucketDisplayContexts =
+			facetDisplayContext.getBucketDisplayContexts();
+
+		BucketDisplayContext bucketDisplayContext = bucketDisplayContexts.get(
+			0);
+
+		Assert.assertFalse(bucketDisplayContext.isFrequencyVisible());
+	}
+
+	@Test
+	public void testLimitResultCountAccuracyWithCloudDisplayStyle()
+		throws Exception {
+
+		limitResultCountAccuracy = true;
+
+		long assetCategoryId = RandomTestUtil.randomLong();
+
+		_setUpAssetCategory(assetCategoryId, 0);
+
+		setUpOneTermCollector(assetCategoryId, RandomTestUtil.randomInt());
+
+		FacetDisplayContext facetDisplayContext = createFacetDisplayContext(
+			StringPool.BLANK);
+
+		List<BucketDisplayContext> bucketDisplayContexts =
+			facetDisplayContext.getBucketDisplayContexts();
+
+		BucketDisplayContext bucketDisplayContext = bucketDisplayContexts.get(
+			0);
+
+		Assert.assertEquals(1, bucketDisplayContext.getPopularity());
 	}
 
 	@Override

@@ -21,6 +21,7 @@ import com.liferay.portal.search.web.internal.facet.display.context.BucketDispla
 import com.liferay.portal.search.web.internal.facet.display.context.FolderSearchFacetDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.FolderTitleLookup;
 import com.liferay.portal.search.web.internal.folder.facet.configuration.FolderFacetPortletInstanceConfiguration;
+import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
 
@@ -53,6 +54,10 @@ public class FolderSearchFacetDisplayContextBuilder {
 
 		List<BucketDisplayContext> bucketDisplayContexts =
 			_buildBucketDisplayContexts();
+
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
+		}
 
 		folderSearchFacetDisplayContext.setBucketDisplayContexts(
 			bucketDisplayContexts);
@@ -90,6 +95,10 @@ public class FolderSearchFacetDisplayContextBuilder {
 
 	public void setFrequencyThreshold(int frequencyThreshold) {
 		_frequencyThreshold = frequencyThreshold;
+	}
+
+	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
+		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -250,10 +259,13 @@ public class FolderSearchFacetDisplayContextBuilder {
 			bucketDisplayContexts.add(bucketDisplayContext);
 		}
 
-		if (_order != null) {
+		String order = BucketDisplayContextUtil.fetchOrder(
+			_limitResultCountAccuracy, _order);
+
+		if (order != null) {
 			bucketDisplayContexts.sort(
 				BucketDisplayContextComparatorFactoryUtil.
-					getBucketDisplayContextComparator(_order));
+					getBucketDisplayContextComparator(order));
 		}
 
 		return bucketDisplayContexts;
@@ -285,6 +297,7 @@ public class FolderSearchFacetDisplayContextBuilder {
 	private FolderTitleLookup _folderTitleLookup;
 	private boolean _frequenciesVisible;
 	private int _frequencyThreshold;
+	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private int _maxTerms;
 	private String _order;

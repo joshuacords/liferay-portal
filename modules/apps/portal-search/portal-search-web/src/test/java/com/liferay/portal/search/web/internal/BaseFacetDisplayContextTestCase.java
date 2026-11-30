@@ -168,6 +168,64 @@ public abstract class BaseFacetDisplayContextTestCase {
 	}
 
 	@Test
+	public void testLimitResultCountAccuracy() throws Exception {
+		limitResultCountAccuracy = true;
+
+		String term = createTerm();
+
+		setUpAsset(term);
+
+		String filterValue = getFilterValue(term);
+
+		FacetDisplayContext facetDisplayContext = createFacetDisplayContext(
+			filterValue);
+
+		List<BucketDisplayContext> bucketDisplayContexts =
+			facetDisplayContext.getBucketDisplayContexts();
+
+		BucketDisplayContext bucketDisplayContext = bucketDisplayContexts.get(
+			0);
+
+		Assert.assertFalse(bucketDisplayContext.isFrequencyVisible());
+
+		setUpTermCollectors(
+			facetCollector,
+			Collections.singletonList(
+				createTermCollector(filterValue, RandomTestUtil.randomInt())));
+
+		facetDisplayContext = createFacetDisplayContext(
+			getFacetDisplayContextParameterValue());
+
+		bucketDisplayContexts = facetDisplayContext.getBucketDisplayContexts();
+
+		bucketDisplayContext = bucketDisplayContexts.get(0);
+
+		Assert.assertEquals(0, bucketDisplayContext.getFrequency());
+		Assert.assertFalse(bucketDisplayContext.isFrequencyVisible());
+
+		int[] frequencies = {6, 5, 5, 4};
+		String[] terms = {"Burro", "Caballo", "Árbol", "Abeja"};
+
+		for (String order :
+				new String[] {
+					"count:asc", "count:desc", "key:asc", "key:desc"
+				}) {
+
+			testOrderBy(
+				new int[] {0, 0, 0, 0},
+				new String[] {"Abeja", "Árbol", "Burro", "Caballo"},
+				frequencies, order, terms);
+		}
+
+		frequencyThreshold = 5;
+		maxTerms = 2;
+
+		testOrderBy(
+			new int[] {0, 0}, new String[] {"Burro", "Caballo"}, frequencies,
+			"count:desc", terms);
+	}
+
+	@Test
 	public void testOneTerm() throws Exception {
 		String term = createTerm();
 
@@ -532,6 +590,9 @@ public abstract class BaseFacetDisplayContextTestCase {
 	protected final Facet facet = Mockito.mock(Facet.class);
 	protected final FacetCollector facetCollector = Mockito.mock(
 		FacetCollector.class);
+	protected int frequencyThreshold;
+	protected boolean limitResultCountAccuracy;
+	protected int maxTerms;
 
 	private void _assertDisplayContext(Group group) throws Exception {
 		FacetDisplayContext facetDisplayContext = getFacetDisplayContext(group);

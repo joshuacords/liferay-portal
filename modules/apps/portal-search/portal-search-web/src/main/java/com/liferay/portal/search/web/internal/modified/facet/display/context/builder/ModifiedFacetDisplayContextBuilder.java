@@ -27,6 +27,7 @@ import com.liferay.portal.search.web.internal.facet.display.context.BucketDispla
 import com.liferay.portal.search.web.internal.modified.facet.configuration.ModifiedFacetPortletInstanceConfiguration;
 import com.liferay.portal.search.web.internal.modified.facet.display.context.ModifiedFacetCalendarDisplayContext;
 import com.liferay.portal.search.web.internal.modified.facet.display.context.ModifiedFacetDisplayContext;
+import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DateRangeFactoryUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
@@ -105,6 +106,10 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 
 	public void setFromParameterValue(String from) {
 		_from = from;
+	}
+
+	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
+		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -233,7 +238,10 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 			bucketDisplayContexts.add(_buildBucketDisplayContext(label, range));
 		}
 
-		if (!_order.equals("rangesConfiguration")) {
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
+		}
+		else if (!_order.equals("rangesConfiguration")) {
 			bucketDisplayContexts.sort(
 				BucketDisplayContextComparatorFactoryUtil.
 					getBucketDisplayContextComparator(_order));
@@ -275,6 +283,10 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 			getFrequency(_getCustomRangeTermCollector(selected)));
 		bucketDisplayContext.setFrequencyVisible(_frequenciesVisible);
 		bucketDisplayContext.setSelected(selected);
+
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequency(bucketDisplayContext);
+		}
 
 		return bucketDisplayContext;
 	}
@@ -372,6 +384,7 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 	private boolean _frequenciesVisible;
 	private int _frequencyThreshold;
 	private String _from;
+	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private final ModifiedFacetPortletInstanceConfiguration
 		_modifiedFacetPortletInstanceConfiguration;

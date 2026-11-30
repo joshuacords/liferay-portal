@@ -63,10 +63,15 @@ public class ScopeSearchFacetDisplayContextTest
 
 		scopeSearchFacetDisplayContextBuilder.setFacet(facet);
 		scopeSearchFacetDisplayContextBuilder.setFrequenciesVisible(true);
+		scopeSearchFacetDisplayContextBuilder.setFrequencyThreshold(
+			frequencyThreshold);
 		scopeSearchFacetDisplayContextBuilder.setGroupLocalService(
 			_groupLocalService);
+		scopeSearchFacetDisplayContextBuilder.setLimitResultCountAccuracy(
+			limitResultCountAccuracy);
 		scopeSearchFacetDisplayContextBuilder.setLocale(
 			LocaleUtil.getDefault());
+		scopeSearchFacetDisplayContextBuilder.setMaxTerms(maxTerms);
 		scopeSearchFacetDisplayContextBuilder.setOrder(order);
 		scopeSearchFacetDisplayContextBuilder.setParameterValue(parameterValue);
 

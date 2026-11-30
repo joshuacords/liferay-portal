@@ -18,6 +18,7 @@ import com.liferay.portal.search.searcher.SearchResponse;
 import com.liferay.portal.search.web.internal.facet.display.context.UserSearchFacetDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.builder.UserSearchFacetDisplayContextBuilder;
 import com.liferay.portal.search.web.internal.user.facet.constants.UserFacetPortletKeys;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchRequest;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchResponse;
 
@@ -123,6 +124,9 @@ public class UserFacetPortlet extends MVCPortlet {
 		userSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			userFacetPortletPreferences.getFrequencyThreshold());
 
+		userSearchFacetDisplayContextBuilder.setLimitResultCountAccuracy(
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(
+				portletSharedSearchResponse.getSearchResponse()));
 		userSearchFacetDisplayContextBuilder.setLocale(
 			_getLocale(portletSharedSearchResponse, renderRequest));
 		userSearchFacetDisplayContextBuilder.setMaxTerms(

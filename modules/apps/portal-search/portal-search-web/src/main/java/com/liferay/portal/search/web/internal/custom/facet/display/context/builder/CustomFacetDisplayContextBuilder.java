@@ -31,6 +31,7 @@ import com.liferay.portal.search.web.internal.custom.facet.display.context.Custo
 import com.liferay.portal.search.web.internal.custom.facet.display.context.CustomFacetDisplayContext;
 import com.liferay.portal.search.web.internal.custom.facet.util.CustomFacetUtil;
 import com.liferay.portal.search.web.internal.facet.display.context.BucketDisplayContext;
+import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DateRangeFactoryUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
@@ -87,6 +88,10 @@ public class CustomFacetDisplayContextBuilder {
 			_buildTermsAggregationBucketDisplayContexts(
 				getTermsAggregationTermCollectors());
 
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
+		}
+
 		return new CustomFacetDisplayContext(
 			_aggregationType, bucketDisplayContexts, null,
 			_customFacetPortletInstanceConfiguration, null, getDisplayCaption(),
@@ -134,6 +139,14 @@ public class CustomFacetDisplayContextBuilder {
 
 	public CustomFacetDisplayContextBuilder fromParameterValue(String from) {
 		_from = from;
+
+		return this;
+	}
+
+	public CustomFacetDisplayContextBuilder limitResultCountAccuracy(
+		boolean limitResultCountAccuracy) {
+
+		_limitResultCountAccuracy = limitResultCountAccuracy;
 
 		return this;
 	}
@@ -325,6 +338,10 @@ public class CustomFacetDisplayContextBuilder {
 		bucketDisplayContext.setLocale(_locale);
 		bucketDisplayContext.setSelected(selected);
 
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequency(bucketDisplayContext);
+		}
+
 		return bucketDisplayContext;
 	}
 
@@ -376,7 +393,10 @@ public class CustomFacetDisplayContextBuilder {
 				_buildRangeAggregationBucketDisplayContext(label, range));
 		}
 
-		if (!_order.equals("rangesConfiguration")) {
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
+		}
+		else if (!_order.equals("rangesConfiguration")) {
 			bucketDisplayContexts.sort(
 				BucketDisplayContextComparatorFactoryUtil.
 					getBucketDisplayContextComparator(_order));
@@ -444,10 +464,13 @@ public class CustomFacetDisplayContextBuilder {
 				_buildTermsAggregationBucketDisplayContext(termCollector));
 		}
 
-		if (_order != null) {
+		String order = BucketDisplayContextUtil.fetchOrder(
+			_limitResultCountAccuracy, _order);
+
+		if (order != null) {
 			bucketDisplayContexts.sort(
 				BucketDisplayContextComparatorFactoryUtil.
-					getBucketDisplayContextComparator(_order));
+					getBucketDisplayContextComparator(order));
 		}
 
 		return bucketDisplayContexts;
@@ -607,6 +630,7 @@ public class CustomFacetDisplayContextBuilder {
 	private boolean _frequenciesVisible;
 	private int _frequencyThreshold;
 	private String _from;
+	private boolean _limitResultCountAccuracy;
 	private final Locale _locale;
 	private int _maxTerms;
 	private String _order;

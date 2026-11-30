@@ -21,6 +21,7 @@ import com.liferay.portal.search.web.internal.display.context.ThemeDisplaySuppli
 import com.liferay.portal.search.web.internal.modified.facet.constants.ModifiedFacetPortletKeys;
 import com.liferay.portal.search.web.internal.modified.facet.display.context.ModifiedFacetDisplayContext;
 import com.liferay.portal.search.web.internal.modified.facet.display.context.builder.ModifiedFacetDisplayContextBuilder;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchRequest;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchResponse;
 
@@ -123,6 +124,10 @@ public class ModifiedFacetPortlet extends MVCPortlet {
 		modifiedFacetDisplayContextBuilder.setFromParameterValue(
 			portletSharedSearchResponse.getParameter(
 				parameterName + "From", renderRequest));
+
+		modifiedFacetDisplayContextBuilder.setLimitResultCountAccuracy(
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(
+				portletSharedSearchResponse.getSearchResponse()));
 
 		ThemeDisplay themeDisplay = _getThemeDisplay(renderRequest);
 

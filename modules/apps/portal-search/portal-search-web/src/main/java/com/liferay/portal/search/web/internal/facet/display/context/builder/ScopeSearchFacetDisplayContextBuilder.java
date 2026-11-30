@@ -23,6 +23,7 @@ import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.search.web.internal.facet.display.context.BucketDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.ScopeSearchFacetDisplayContext;
 import com.liferay.portal.search.web.internal.site.facet.configuration.SiteFacetPortletInstanceConfiguration;
+import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
 
@@ -55,8 +56,15 @@ public class ScopeSearchFacetDisplayContextBuilder {
 		ScopeSearchFacetDisplayContext scopeSearchFacetDisplayContext =
 			new ScopeSearchFacetDisplayContext();
 
+		List<BucketDisplayContext> bucketDisplayContexts =
+			_buildBucketDisplayContexts(getTermCollectors());
+
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
+		}
+
 		scopeSearchFacetDisplayContext.setBucketDisplayContexts(
-			_buildBucketDisplayContexts(getTermCollectors()));
+			bucketDisplayContexts);
 		scopeSearchFacetDisplayContext.setDisplayStyleGroupId(
 			getDisplayStyleGroupId());
 		scopeSearchFacetDisplayContext.setNothingSelected(isNothingSelected());
@@ -96,6 +104,10 @@ public class ScopeSearchFacetDisplayContextBuilder {
 
 	public void setLanguage(Language language) {
 		_language = language;
+	}
+
+	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
+		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -269,10 +281,13 @@ public class ScopeSearchFacetDisplayContextBuilder {
 				buildBucketDisplayContext(termCollector, count));
 		}
 
-		if (_order != null) {
+		String order = BucketDisplayContextUtil.fetchOrder(
+			_limitResultCountAccuracy, _order);
+
+		if (order != null) {
 			bucketDisplayContexts.sort(
 				BucketDisplayContextComparatorFactoryUtil.
-					getBucketDisplayContextComparator(_order));
+					getBucketDisplayContextComparator(order));
 		}
 
 		return bucketDisplayContexts;
@@ -316,6 +331,7 @@ public class ScopeSearchFacetDisplayContextBuilder {
 	private GroupLocalService _groupLocalService;
 	private HttpServletRequest _httpServletRequest;
 	private Language _language;
+	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private int _maxTerms;
 	private String _order;

@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.search.web.internal.facet.display.context.AssetEntriesSearchFacetDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.BucketDisplayContext;
 import com.liferay.portal.search.web.internal.type.facet.configuration.TypeFacetPortletInstanceConfiguration;
+import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
 
@@ -68,6 +69,10 @@ public class AssetEntriesSearchFacetDisplayContextBuilder
 
 		List<BucketDisplayContext> bucketDisplayContexts =
 			_buildBucketDisplayContexts();
+
+		if (_limitResultCountAccuracy) {
+			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
+		}
 
 		assetEntriesSearchFacetDisplayContext.setBucketDisplayContexts(
 			bucketDisplayContexts);
@@ -133,6 +138,10 @@ public class AssetEntriesSearchFacetDisplayContextBuilder
 
 	public void setFrequencyThreshold(int frequencyThreshold) {
 		_frequencyThreshold = frequencyThreshold;
+	}
+
+	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
+		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -284,10 +293,13 @@ public class AssetEntriesSearchFacetDisplayContextBuilder
 			bucketDisplayContexts.add(bucketDisplayContext);
 		}
 
-		if (_order != null) {
+		String order = BucketDisplayContextUtil.fetchOrder(
+			_limitResultCountAccuracy, _order);
+
+		if (order != null) {
 			bucketDisplayContexts.sort(
 				BucketDisplayContextComparatorFactoryUtil.
-					getBucketDisplayContextComparator(_order));
+					getBucketDisplayContextComparator(order));
 		}
 
 		return bucketDisplayContexts;
@@ -297,6 +309,7 @@ public class AssetEntriesSearchFacetDisplayContextBuilder
 	private Facet _facet;
 	private boolean _frequenciesVisible;
 	private int _frequencyThreshold;
+	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private String _order;
 	private String _paginationStartParameterName;

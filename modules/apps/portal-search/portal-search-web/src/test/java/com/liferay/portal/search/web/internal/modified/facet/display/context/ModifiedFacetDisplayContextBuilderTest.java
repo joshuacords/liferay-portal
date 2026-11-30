@@ -339,6 +339,85 @@ public class ModifiedFacetDisplayContextBuilderTest
 		Assert.assertTrue(modifiedFacetDisplayContext.isRenderNothing());
 	}
 
+	@Override
+	@Test
+	public void testLimitResultCountAccuracy() throws Exception {
+		limitResultCountAccuracy = true;
+
+		int[] frequencies = {4, 3, 3, 1};
+		String[] terms = {
+			"[20180515225959 TO 20180515235959]",
+			"[20180508235959 TO 20180508235959]",
+			"[20180508235959 TO 20180415235959]",
+			"[20180508235959 TO 20180514235959]"
+		};
+
+		for (String order :
+				new String[] {
+					"count:asc", "count:desc", "rangesConfiguration"
+				}) {
+
+			testOrderBy(
+				new int[] {0, 0, 0, 0},
+				new String[] {
+					"past-hour", "past-week", "past-month", "past-24-hours"
+				},
+				frequencies, order, terms);
+		}
+
+		frequencyThreshold = 3;
+
+		testOrderBy(
+			new int[] {0, 0, 0},
+			new String[] {"past-hour", "past-week", "past-month"}, frequencies,
+			"count:desc", terms);
+	}
+
+	@Test
+	public void testLimitResultCountAccuracyWithCustomRange() {
+		limitResultCountAccuracy = true;
+
+		String from = "2018-01-01";
+		String to = "2018-01-31";
+
+		_mockTermCollectorFrequency(
+			_mockTermCollector(
+				DateRangeFactoryUtil.getRangeString(
+					from, to, TimeZoneUtil.GMT)),
+			RandomTestUtil.randomInt());
+
+		_mockTermCollectorFrequency(
+			_mockTermCollector("[20180515225959 TO 20180515235959]"),
+			RandomTestUtil.randomInt());
+
+		ModifiedFacetDisplayContextBuilder modifiedFacetDisplayContextBuilder =
+			createDisplayContextBuilder();
+
+		_mockFacetConfiguration("past-hour=[20180515225959 TO 20180515235959]");
+
+		modifiedFacetDisplayContextBuilder.setFrequenciesVisible(true);
+		modifiedFacetDisplayContextBuilder.setFromParameterValue(from);
+		modifiedFacetDisplayContextBuilder.setToParameterValue(to);
+
+		ModifiedFacetDisplayContext modifiedFacetDisplayContext =
+			modifiedFacetDisplayContextBuilder.build();
+
+		List<BucketDisplayContext> bucketDisplayContexts =
+			modifiedFacetDisplayContext.getBucketDisplayContexts();
+
+		BucketDisplayContext bucketDisplayContext = bucketDisplayContexts.get(
+			0);
+
+		Assert.assertEquals(0, bucketDisplayContext.getFrequency());
+		Assert.assertFalse(bucketDisplayContext.isFrequencyVisible());
+
+		bucketDisplayContext =
+			modifiedFacetDisplayContext.getCustomRangeBucketDisplayContext();
+
+		Assert.assertEquals(0, bucketDisplayContext.getFrequency());
+		Assert.assertFalse(bucketDisplayContext.isFrequencyVisible());
+	}
+
 	@Test
 	public void testMissingFromAndToParameters() {
 		ModifiedFacetDisplayContextBuilder modifiedFacetDisplayContextBuilder =
@@ -443,6 +522,10 @@ public class ModifiedFacetDisplayContextBuilderTest
 		_mockFacetConfiguration();
 
 		modifiedFacetDisplayContextBuilder.setFacet(_facet);
+		modifiedFacetDisplayContextBuilder.setFrequencyThreshold(
+			frequencyThreshold);
+		modifiedFacetDisplayContextBuilder.setLimitResultCountAccuracy(
+			limitResultCountAccuracy);
 		modifiedFacetDisplayContextBuilder.setLocale(LocaleUtil.getDefault());
 		modifiedFacetDisplayContextBuilder.setOrder(order);
 		modifiedFacetDisplayContextBuilder.setTimeZone(

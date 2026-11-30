@@ -19,6 +19,7 @@ import com.liferay.portal.search.web.internal.facet.display.context.FolderSearch
 import com.liferay.portal.search.web.internal.facet.display.context.FolderTitleLookupImpl;
 import com.liferay.portal.search.web.internal.facet.display.context.builder.FolderSearchFacetDisplayContextBuilder;
 import com.liferay.portal.search.web.internal.folder.facet.constants.FolderFacetPortletKeys;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchRequest;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchResponse;
 
@@ -125,6 +126,9 @@ public class FolderFacetPortlet extends MVCPortlet {
 		folderSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			folderFacetPortletPreferences.getFrequencyThreshold());
 
+		folderSearchFacetDisplayContextBuilder.setLimitResultCountAccuracy(
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(
+				portletSharedSearchResponse.getSearchResponse()));
 		folderSearchFacetDisplayContextBuilder.setLocale(
 			_getLocale(portletSharedSearchResponse, renderRequest));
 		folderSearchFacetDisplayContextBuilder.setMaxTerms(

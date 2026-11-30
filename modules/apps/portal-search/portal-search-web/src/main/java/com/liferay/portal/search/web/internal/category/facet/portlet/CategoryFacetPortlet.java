@@ -21,6 +21,7 @@ import com.liferay.portal.search.web.internal.category.facet.constants.CategoryF
 import com.liferay.portal.search.web.internal.facet.display.context.AssetCategoriesSearchFacetDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.builder.AssetCategoriesSearchFacetDisplayContextBuilder;
 import com.liferay.portal.search.web.internal.facet.display.context.builder.AssetCategoryPermissionCheckerImpl;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchRequest;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchResponse;
 
@@ -158,6 +159,10 @@ public class CategoryFacetPortlet extends MVCPortlet {
 			categoryFacetPortletPreferences.isFrequenciesVisible());
 		assetCategoriesSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			categoryFacetPortletPreferences.getFrequencyThreshold());
+		assetCategoriesSearchFacetDisplayContextBuilder.
+			setLimitResultCountAccuracy(
+				LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(
+					portletSharedSearchResponse.getSearchResponse()));
 		assetCategoriesSearchFacetDisplayContextBuilder.setLocale(
 			themeDisplay.getLocale());
 		assetCategoriesSearchFacetDisplayContextBuilder.setMaxTerms(
