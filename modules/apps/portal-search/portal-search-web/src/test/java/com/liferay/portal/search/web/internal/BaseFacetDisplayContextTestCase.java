@@ -206,16 +206,25 @@ public abstract class BaseFacetDisplayContextTestCase {
 		int[] frequencies = {6, 5, 5, 4};
 		String[] terms = {"Burro", "Caballo", "Árbol", "Abeja"};
 
-		for (String order :
-				new String[] {
-					"count:asc", "count:desc", "key:asc", "key:desc"
-				}) {
+		testOrderBy(
+			new int[] {0, 0, 0, 0},
+			new String[] {"Abeja", "Árbol", "Burro", "Caballo"}, frequencies,
+			"count:asc", terms);
 
-			testOrderBy(
-				new int[] {0, 0, 0, 0},
-				new String[] {"Abeja", "Árbol", "Burro", "Caballo"},
-				frequencies, order, terms);
-		}
+		testOrderBy(
+			new int[] {0, 0, 0, 0},
+			new String[] {"Abeja", "Árbol", "Burro", "Caballo"}, frequencies,
+			"count:desc", terms);
+
+		testOrderBy(
+			new int[] {0, 0, 0, 0},
+			new String[] {"Abeja", "Árbol", "Burro", "Caballo"}, frequencies,
+			"key:asc", terms);
+
+		testOrderBy(
+			new int[] {0, 0, 0, 0},
+			new String[] {"Abeja", "Árbol", "Burro", "Caballo"}, frequencies,
+			"key:desc", terms);
 
 		frequencyThreshold = 5;
 		maxTerms = 2;

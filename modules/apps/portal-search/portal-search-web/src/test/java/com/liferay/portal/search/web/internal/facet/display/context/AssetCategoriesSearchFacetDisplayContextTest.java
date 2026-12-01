@@ -318,20 +318,26 @@ public class AssetCategoriesSearchFacetDisplayContextTest
 	public void testLimitResultCountAccuracy() throws Exception {
 		limitResultCountAccuracy = true;
 
-		long[] assetCategoryIds = {3L, 4L, 2L, 1L};
+		long[] assetCategoryIds = {3, 4, 2, 1};
 
 		List<TermCollector> termCollectors = _getTermCollectors(
 			assetCategoryIds, new int[] {6, 5, 5, 4});
 
-		for (String order :
-				new String[] {
-					"count:asc", "count:desc", "key:asc", "key:desc"
-				}) {
+		_testOrderBy(
+			assetCategoryIds, termCollectors, "count:asc",
+			new String[] {"1", "2", "3", "4"}, new int[] {0, 0, 0, 0});
 
-			_testOrderBy(
-				assetCategoryIds, termCollectors, order,
-				new String[] {"1", "2", "3", "4"}, new int[] {0, 0, 0, 0});
-		}
+		_testOrderBy(
+			assetCategoryIds, termCollectors, "count:desc",
+			new String[] {"1", "2", "3", "4"}, new int[] {0, 0, 0, 0});
+
+		_testOrderBy(
+			assetCategoryIds, termCollectors, "key:asc",
+			new String[] {"1", "2", "3", "4"}, new int[] {0, 0, 0, 0});
+
+		_testOrderBy(
+			assetCategoryIds, termCollectors, "key:desc",
+			new String[] {"1", "2", "3", "4"}, new int[] {0, 0, 0, 0});
 
 		frequencyThreshold = 5;
 		maxTerms = 2;

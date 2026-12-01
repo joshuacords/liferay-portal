@@ -457,18 +457,26 @@ public class CustomFacetDisplayContextBuilderTest
 			"[20180508235959 TO 20180514235959]"
 		};
 
-		for (String order :
-				new String[] {
-					"count:asc", "count:desc", "rangesConfiguration"
-				}) {
+		_testOrderByDateRange(
+			new int[] {0, 0, 0, 0},
+			new String[] {
+				"past-hour", "past-week", "past-month", "past-24-hours"
+			},
+			frequencies, "count:asc", terms);
 
-			_testOrderByDateRange(
-				new int[] {0, 0, 0, 0},
-				new String[] {
-					"past-hour", "past-week", "past-month", "past-24-hours"
-				},
-				frequencies, order, terms);
-		}
+		_testOrderByDateRange(
+			new int[] {0, 0, 0, 0},
+			new String[] {
+				"past-hour", "past-week", "past-month", "past-24-hours"
+			},
+			frequencies, "count:desc", terms);
+
+		_testOrderByDateRange(
+			new int[] {0, 0, 0, 0},
+			new String[] {
+				"past-hour", "past-week", "past-month", "past-24-hours"
+			},
+			frequencies, "rangesConfiguration", terms);
 
 		frequencyThreshold = 3;
 

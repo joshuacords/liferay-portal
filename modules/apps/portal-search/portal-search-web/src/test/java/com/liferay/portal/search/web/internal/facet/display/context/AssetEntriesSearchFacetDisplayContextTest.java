@@ -55,15 +55,21 @@ public class AssetEntriesSearchFacetDisplayContextTest
 		String[] classNames = {"bravo", "alpha", "charlie"};
 		int[] frequencies = {2, 3, 4};
 
-		for (String order :
-				new String[] {
-					"count:asc", "count:desc", "key:asc", "key:desc"
-				}) {
+		testOrderBy(
+			new int[] {0, 0, 0}, new String[] {"alpha", "bravo", "charlie"},
+			frequencies, "count:asc", classNames);
 
-			testOrderBy(
-				new int[] {0, 0, 0}, new String[] {"alpha", "bravo", "charlie"},
-				frequencies, order, classNames);
-		}
+		testOrderBy(
+			new int[] {0, 0, 0}, new String[] {"alpha", "bravo", "charlie"},
+			frequencies, "count:desc", classNames);
+
+		testOrderBy(
+			new int[] {0, 0, 0}, new String[] {"alpha", "bravo", "charlie"},
+			frequencies, "key:asc", classNames);
+
+		testOrderBy(
+			new int[] {0, 0, 0}, new String[] {"alpha", "bravo", "charlie"},
+			frequencies, "key:desc", classNames);
 
 		frequencyThreshold = 3;
 
