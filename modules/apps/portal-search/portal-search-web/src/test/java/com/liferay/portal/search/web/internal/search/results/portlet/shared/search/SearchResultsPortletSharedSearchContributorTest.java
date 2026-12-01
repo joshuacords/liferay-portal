@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.test.util.RandomTestUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsValues;
+import com.liferay.portal.search.constants.SearchContextAttributes;
 import com.liferay.portal.search.internal.legacy.searcher.SearchRequestBuilderImpl;
 import com.liferay.portal.search.internal.searcher.SearchRequestBuilderFactoryImpl;
 import com.liferay.portal.search.searcher.SearchRequest;
@@ -372,7 +373,7 @@ public class SearchResultsPortletSharedSearchContributorTest {
 
 		return GetterUtil.getBoolean(
 			searchContext.getAttribute(
-				SearchResultsPortletSharedSearchContributor.
+				SearchContextAttributes.
 					ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY));
 	}
 

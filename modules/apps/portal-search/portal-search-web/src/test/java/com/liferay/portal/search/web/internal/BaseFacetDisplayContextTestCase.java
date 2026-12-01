@@ -20,9 +20,9 @@ import com.liferay.portal.kernel.theme.PortletDisplay;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.WebKeys;
+import com.liferay.portal.search.constants.SearchContextAttributes;
 import com.liferay.portal.search.web.internal.facet.display.context.BucketDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.FacetDisplayContext;
-import com.liferay.portal.search.web.internal.search.results.portlet.shared.search.SearchResultsPortletSharedSearchContributor;
 
 import jakarta.portlet.RenderRequest;
 
@@ -573,8 +573,7 @@ public abstract class BaseFacetDisplayContextTestCase {
 
 	protected void setUpLimitResultCountAccuracy() {
 		searchContext.setAttribute(
-			SearchResultsPortletSharedSearchContributor.
-				ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY,
+			SearchContextAttributes.ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY,
 			Boolean.TRUE);
 	}
 

@@ -8,7 +8,7 @@ package com.liferay.portal.search.web.internal.util;
 import com.liferay.portal.kernel.search.SearchContext;
 import com.liferay.portal.kernel.search.facet.Facet;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.search.web.internal.search.results.portlet.shared.search.SearchResultsPortletSharedSearchContributor;
+import com.liferay.portal.search.constants.SearchContextAttributes;
 
 /**
  * @author Rodrigo Guedes de Souza
@@ -28,7 +28,7 @@ public class LimitResultCountAccuracyUtil {
 
 		return GetterUtil.getBoolean(
 			searchContext.getAttribute(
-				SearchResultsPortletSharedSearchContributor.
+				SearchContextAttributes.
 					ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY));
 	}
 

@@ -39,9 +39,6 @@ import org.osgi.service.component.annotations.Reference;
 public class SearchResultsPortletSharedSearchContributor
 	implements PortletSharedSearchContributor {
 
-	public static final String ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY =
-		"searchResults.limitResultCountAccuracy";
-
 	public static final int RESULT_COUNT_ACCURACY_LIMIT = 10000;
 
 	@Override
@@ -152,7 +149,9 @@ public class SearchResultsPortletSharedSearchContributor
 				limitResultCountAccuracy()) {
 
 			searchContext.setAttribute(
-				ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY, Boolean.TRUE);
+				SearchContextAttributes.
+					ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY,
+				Boolean.TRUE);
 
 			searchRequestBuilder.trackTotalHitsLimit(resultCountAccuracyLimit);
 		}
