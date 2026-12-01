@@ -66,8 +66,6 @@ public class AssetTagsSearchFacetDisplayContextTest
 		assetTagsSearchFacetDisplayContextBuilder.setFrequenciesVisible(true);
 		assetTagsSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			frequencyThreshold);
-		assetTagsSearchFacetDisplayContextBuilder.setLimitResultCountAccuracy(
-			limitResultCountAccuracy);
 		assetTagsSearchFacetDisplayContextBuilder.setLocale(
 			LocaleUtil.getDefault());
 		assetTagsSearchFacetDisplayContextBuilder.setMaxTerms(maxTerms);
@@ -84,7 +82,7 @@ public class AssetTagsSearchFacetDisplayContextTest
 	public void testLimitResultCountAccuracyWithCloudDisplayStyle()
 		throws Exception {
 
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		setUpTermCollectors(
 			facetCollector,

@@ -6,8 +6,7 @@
 package com.liferay.portal.search.web.internal.util;
 
 import com.liferay.portal.kernel.search.SearchContext;
-import com.liferay.portal.search.internal.searcher.SearchResponseImpl;
-import com.liferay.portal.search.searcher.SearchResponse;
+import com.liferay.portal.kernel.search.facet.Facet;
 import com.liferay.portal.search.web.internal.search.results.portlet.shared.search.SearchResultsPortletSharedSearchContributor;
 import com.liferay.portal.test.rule.LiferayUnitTestRule;
 
@@ -15,6 +14,8 @@ import org.junit.Assert;
 import org.junit.ClassRule;
 import org.junit.Rule;
 import org.junit.Test;
+
+import org.mockito.Mockito;
 
 /**
  * @author Rodrigo Guedes de Souza
@@ -30,11 +31,14 @@ public class LimitResultCountAccuracyUtilTest {
 	public void testIsLimitResultCountAccuracy() {
 		SearchContext searchContext = new SearchContext();
 
-		SearchResponse searchResponse = new SearchResponseImpl(searchContext);
+		Mockito.doReturn(
+			searchContext
+		).when(
+			_facet
+		).getSearchContext();
 
 		Assert.assertFalse(
-			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(
-				searchResponse));
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet));
 
 		searchContext.setAttribute(
 			SearchResultsPortletSharedSearchContributor.
@@ -42,8 +46,17 @@ public class LimitResultCountAccuracyUtilTest {
 			Boolean.TRUE);
 
 		Assert.assertTrue(
-			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(
-				searchResponse));
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet));
 	}
+
+	@Test
+	public void testIsLimitResultCountAccuracyWithoutSearchContext() {
+		Assert.assertFalse(
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(null));
+		Assert.assertFalse(
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet));
+	}
+
+	private final Facet _facet = Mockito.mock(Facet.class);
 
 }

@@ -88,8 +88,6 @@ public class AssetCategoriesSearchFacetDisplayContextTest
 			true);
 		assetCategoriesSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			frequencyThreshold);
-		assetCategoriesSearchFacetDisplayContextBuilder.
-			setLimitResultCountAccuracy(limitResultCountAccuracy);
 		assetCategoriesSearchFacetDisplayContextBuilder.setLocale(
 			LocaleUtil.getDefault());
 		assetCategoriesSearchFacetDisplayContextBuilder.setMaxTerms(maxTerms);
@@ -316,7 +314,7 @@ public class AssetCategoriesSearchFacetDisplayContextTest
 	@Override
 	@Test
 	public void testLimitResultCountAccuracy() throws Exception {
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		long[] assetCategoryIds = {3, 4, 2, 1};
 
@@ -362,7 +360,7 @@ public class AssetCategoriesSearchFacetDisplayContextTest
 	public void testLimitResultCountAccuracyWithCloudDisplayStyle()
 		throws Exception {
 
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		long assetCategoryId = RandomTestUtil.randomLong();
 

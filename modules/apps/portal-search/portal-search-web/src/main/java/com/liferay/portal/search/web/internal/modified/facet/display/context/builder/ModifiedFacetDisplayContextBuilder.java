@@ -30,6 +30,7 @@ import com.liferay.portal.search.web.internal.modified.facet.display.context.Mod
 import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DateRangeFactoryUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
 
 import jakarta.portlet.RenderRequest;
@@ -106,10 +107,6 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 
 	public void setFromParameterValue(String from) {
 		_from = from;
-	}
-
-	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
-		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -238,7 +235,7 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 			bucketDisplayContexts.add(_buildBucketDisplayContext(label, range));
 		}
 
-		if (_limitResultCountAccuracy) {
+		if (LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet)) {
 			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
 		}
 		else if (!_order.equals("rangesConfiguration")) {
@@ -284,7 +281,7 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 		bucketDisplayContext.setFrequencyVisible(_frequenciesVisible);
 		bucketDisplayContext.setSelected(selected);
 
-		if (_limitResultCountAccuracy) {
+		if (LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet)) {
 			BucketDisplayContextUtil.hideFrequency(bucketDisplayContext);
 		}
 
@@ -384,7 +381,6 @@ public class ModifiedFacetDisplayContextBuilder implements Serializable {
 	private boolean _frequenciesVisible;
 	private int _frequencyThreshold;
 	private String _from;
-	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private final ModifiedFacetPortletInstanceConfiguration
 		_modifiedFacetPortletInstanceConfiguration;

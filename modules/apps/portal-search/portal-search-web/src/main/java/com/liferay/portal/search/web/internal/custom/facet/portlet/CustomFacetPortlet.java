@@ -18,7 +18,6 @@ import com.liferay.portal.search.web.internal.custom.facet.constants.CustomFacet
 import com.liferay.portal.search.web.internal.custom.facet.display.context.CustomFacetDisplayContext;
 import com.liferay.portal.search.web.internal.custom.facet.display.context.builder.CustomFacetDisplayContextBuilder;
 import com.liferay.portal.search.web.internal.custom.facet.util.CustomFacetUtil;
-import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchRequest;
 import com.liferay.portal.search.web.portlet.shared.search.PortletSharedSearchResponse;
 
@@ -133,10 +132,6 @@ public class CustomFacetPortlet extends MVCPortlet {
 			).fromParameterValue(
 				portletSharedSearchResponse.getParameter(
 					parameterName + "From", renderRequest)
-			).limitResultCountAccuracy(
-				LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(
-					portletSharedSearchResponse.getFederatedSearchResponse(
-						customFacetPortletPreferences.getFederatedSearchKey()))
 			).maxTerms(
 				customFacetPortletPreferences.getMaxTerms()
 			).order(

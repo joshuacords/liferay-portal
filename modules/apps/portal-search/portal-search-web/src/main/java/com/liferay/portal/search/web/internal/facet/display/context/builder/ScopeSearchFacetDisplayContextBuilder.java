@@ -25,6 +25,7 @@ import com.liferay.portal.search.web.internal.facet.display.context.ScopeSearchF
 import com.liferay.portal.search.web.internal.site.facet.configuration.SiteFacetPortletInstanceConfiguration;
 import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
 
 import jakarta.portlet.RenderRequest;
@@ -59,7 +60,7 @@ public class ScopeSearchFacetDisplayContextBuilder {
 		List<BucketDisplayContext> bucketDisplayContexts =
 			_buildBucketDisplayContexts(getTermCollectors());
 
-		if (_limitResultCountAccuracy) {
+		if (LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet)) {
 			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
 		}
 
@@ -104,10 +105,6 @@ public class ScopeSearchFacetDisplayContextBuilder {
 
 	public void setLanguage(Language language) {
 		_language = language;
-	}
-
-	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
-		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -282,7 +279,8 @@ public class ScopeSearchFacetDisplayContextBuilder {
 		}
 
 		String order = BucketDisplayContextUtil.fetchOrder(
-			_limitResultCountAccuracy, _order);
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet),
+			_order);
 
 		if (order != null) {
 			bucketDisplayContexts.sort(
@@ -331,7 +329,6 @@ public class ScopeSearchFacetDisplayContextBuilder {
 	private GroupLocalService _groupLocalService;
 	private HttpServletRequest _httpServletRequest;
 	private Language _language;
-	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private int _maxTerms;
 	private String _order;

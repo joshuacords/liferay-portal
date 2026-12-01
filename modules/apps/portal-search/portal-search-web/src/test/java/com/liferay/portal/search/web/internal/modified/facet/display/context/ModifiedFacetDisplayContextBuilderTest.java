@@ -12,7 +12,6 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.module.configuration.ConfigurationException;
-import com.liferay.portal.kernel.search.SearchContext;
 import com.liferay.portal.kernel.search.facet.Facet;
 import com.liferay.portal.kernel.search.facet.collector.FacetCollector;
 import com.liferay.portal.kernel.search.facet.collector.TermCollector;
@@ -81,7 +80,7 @@ public class ModifiedFacetDisplayContextBuilderTest
 		).getFacetConfiguration();
 
 		Mockito.doReturn(
-			new SearchContext()
+			searchContext
 		).when(
 			_facet
 		).getSearchContext();
@@ -342,7 +341,7 @@ public class ModifiedFacetDisplayContextBuilderTest
 	@Override
 	@Test
 	public void testLimitResultCountAccuracy() throws Exception {
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		int[] frequencies = {4, 3, 3, 1};
 		String[] terms = {
@@ -383,7 +382,7 @@ public class ModifiedFacetDisplayContextBuilderTest
 
 	@Test
 	public void testLimitResultCountAccuracyWithCustomRange() {
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		String from = "2018-01-01";
 		String to = "2018-01-31";
@@ -532,8 +531,6 @@ public class ModifiedFacetDisplayContextBuilderTest
 		modifiedFacetDisplayContextBuilder.setFacet(_facet);
 		modifiedFacetDisplayContextBuilder.setFrequencyThreshold(
 			frequencyThreshold);
-		modifiedFacetDisplayContextBuilder.setLimitResultCountAccuracy(
-			limitResultCountAccuracy);
 		modifiedFacetDisplayContextBuilder.setLocale(LocaleUtil.getDefault());
 		modifiedFacetDisplayContextBuilder.setOrder(order);
 		modifiedFacetDisplayContextBuilder.setTimeZone(

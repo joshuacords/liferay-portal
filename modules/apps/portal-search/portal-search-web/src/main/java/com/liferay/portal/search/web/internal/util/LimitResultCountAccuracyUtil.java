@@ -5,8 +5,9 @@
 
 package com.liferay.portal.search.web.internal.util;
 
+import com.liferay.portal.kernel.search.SearchContext;
+import com.liferay.portal.kernel.search.facet.Facet;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.search.searcher.SearchResponse;
 import com.liferay.portal.search.web.internal.search.results.portlet.shared.search.SearchResultsPortletSharedSearchContributor;
 
 /**
@@ -14,14 +15,21 @@ import com.liferay.portal.search.web.internal.search.results.portlet.shared.sear
  */
 public class LimitResultCountAccuracyUtil {
 
-	public static boolean isLimitResultCountAccuracy(
-		SearchResponse searchResponse) {
+	public static boolean isLimitResultCountAccuracy(Facet facet) {
+		if (facet == null) {
+			return false;
+		}
 
-		return searchResponse.withSearchContextGet(
-			searchContext -> GetterUtil.getBoolean(
-				searchContext.getAttribute(
-					SearchResultsPortletSharedSearchContributor.
-						ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY)));
+		SearchContext searchContext = facet.getSearchContext();
+
+		if (searchContext == null) {
+			return false;
+		}
+
+		return GetterUtil.getBoolean(
+			searchContext.getAttribute(
+				SearchResultsPortletSharedSearchContributor.
+					ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY));
 	}
 
 }

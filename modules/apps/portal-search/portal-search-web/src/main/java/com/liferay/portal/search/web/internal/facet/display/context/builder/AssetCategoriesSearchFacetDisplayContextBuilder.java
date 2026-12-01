@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.util.Tuple;
 import com.liferay.portal.search.web.internal.facet.display.context.AssetCategoriesSearchFacetDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.BucketDisplayContext;
 import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
 
 import jakarta.portlet.RenderRequest;
@@ -62,7 +63,7 @@ public class AssetCategoriesSearchFacetDisplayContextBuilder
 		List<BucketDisplayContext> bucketDisplayContexts =
 			_getBucketDisplayContexts();
 
-		if (_limitResultCountAccuracy) {
+		if (LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet)) {
 			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
 		}
 
@@ -145,10 +146,6 @@ public class AssetCategoriesSearchFacetDisplayContextBuilder
 
 	public void setFrequencyThreshold(int frequencyThreshold) {
 		_frequencyThreshold = frequencyThreshold;
-	}
-
-	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
-		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -387,7 +384,8 @@ public class AssetCategoriesSearchFacetDisplayContextBuilder
 			_buckets.size());
 
 		String order = BucketDisplayContextUtil.fetchOrder(
-			_limitResultCountAccuracy, _order);
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet),
+			_order);
 
 		for (int i = 0, j = 0; i < _buckets.size(); i++, j++) {
 			if ((_maxTerms > 0) && (j >= _maxTerms)) {
@@ -455,7 +453,8 @@ public class AssetCategoriesSearchFacetDisplayContextBuilder
 		Set<Long> vocabularyIds) {
 
 		String order = BucketDisplayContextUtil.fetchOrder(
-			_limitResultCountAccuracy, _order);
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet),
+			_order);
 
 		for (BucketDisplayContext bucketDisplayContext :
 				bucketDisplayContexts) {
@@ -529,7 +528,6 @@ public class AssetCategoriesSearchFacetDisplayContextBuilder
 	private boolean _frequenciesVisible;
 	private int _frequencyThreshold;
 	private final GroupLocalService _groupLocalService;
-	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private int _maxTerms;
 	private String _order;

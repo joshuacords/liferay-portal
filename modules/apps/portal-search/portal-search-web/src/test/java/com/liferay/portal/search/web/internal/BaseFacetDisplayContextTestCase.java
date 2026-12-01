@@ -10,6 +10,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.configuration.module.configuration.ConfigurationProviderUtil;
 import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.module.configuration.ConfigurationException;
+import com.liferay.portal.kernel.search.SearchContext;
 import com.liferay.portal.kernel.search.facet.Facet;
 import com.liferay.portal.kernel.search.facet.collector.FacetCollector;
 import com.liferay.portal.kernel.search.facet.collector.TermCollector;
@@ -21,6 +22,7 @@ import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.search.web.internal.facet.display.context.BucketDisplayContext;
 import com.liferay.portal.search.web.internal.facet.display.context.FacetDisplayContext;
+import com.liferay.portal.search.web.internal.search.results.portlet.shared.search.SearchResultsPortletSharedSearchContributor;
 
 import jakarta.portlet.RenderRequest;
 
@@ -79,6 +81,12 @@ public abstract class BaseFacetDisplayContextTestCase {
 		).when(
 			facet
 		).getFacetCollector();
+
+		Mockito.doReturn(
+			searchContext
+		).when(
+			facet
+		).getSearchContext();
 	}
 
 	@Test
@@ -169,7 +177,7 @@ public abstract class BaseFacetDisplayContextTestCase {
 
 	@Test
 	public void testLimitResultCountAccuracy() throws Exception {
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		String term = createTerm();
 
@@ -563,6 +571,13 @@ public abstract class BaseFacetDisplayContextTestCase {
 		);
 	}
 
+	protected void setUpLimitResultCountAccuracy() {
+		searchContext.setAttribute(
+			SearchResultsPortletSharedSearchContributor.
+				ATTRIBUTE_KEY_LIMIT_RESULT_COUNT_ACCURACY,
+			Boolean.TRUE);
+	}
+
 	protected abstract void setUpPortletDisplayStyleGroupExternalReferenceCode(
 		String externalReferenceCode);
 
@@ -600,8 +615,8 @@ public abstract class BaseFacetDisplayContextTestCase {
 	protected final FacetCollector facetCollector = Mockito.mock(
 		FacetCollector.class);
 	protected int frequencyThreshold;
-	protected boolean limitResultCountAccuracy;
 	protected int maxTerms;
+	protected final SearchContext searchContext = new SearchContext();
 
 	private void _assertDisplayContext(Group group) throws Exception {
 		FacetDisplayContext facetDisplayContext = getFacetDisplayContext(group);

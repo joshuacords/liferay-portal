@@ -50,7 +50,7 @@ public class AssetEntriesSearchFacetDisplayContextTest
 	@Override
 	@Test
 	public void testLimitResultCountAccuracy() throws Exception {
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		String[] classNames = {"bravo", "alpha", "charlie"};
 		int[] frequencies = {2, 3, 4};
@@ -193,8 +193,6 @@ public class AssetEntriesSearchFacetDisplayContextTest
 			true);
 		assetEntriesSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			frequencyThreshold);
-		assetEntriesSearchFacetDisplayContextBuilder.
-			setLimitResultCountAccuracy(limitResultCountAccuracy);
 		assetEntriesSearchFacetDisplayContextBuilder.setLocale(LocaleUtil.US);
 		assetEntriesSearchFacetDisplayContextBuilder.setOrder(order);
 		assetEntriesSearchFacetDisplayContextBuilder.setParameterName(

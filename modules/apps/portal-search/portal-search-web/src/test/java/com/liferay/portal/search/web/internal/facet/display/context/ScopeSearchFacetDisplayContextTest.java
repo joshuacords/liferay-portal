@@ -67,8 +67,6 @@ public class ScopeSearchFacetDisplayContextTest
 			frequencyThreshold);
 		scopeSearchFacetDisplayContextBuilder.setGroupLocalService(
 			_groupLocalService);
-		scopeSearchFacetDisplayContextBuilder.setLimitResultCountAccuracy(
-			limitResultCountAccuracy);
 		scopeSearchFacetDisplayContextBuilder.setLocale(
 			LocaleUtil.getDefault());
 		scopeSearchFacetDisplayContextBuilder.setMaxTerms(maxTerms);

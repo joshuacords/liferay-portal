@@ -68,8 +68,6 @@ public class FolderSearchFacetDisplayContextTest
 		folderSearchFacetDisplayContextBuilder.setFrequenciesVisible(true);
 		folderSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			frequencyThreshold);
-		folderSearchFacetDisplayContextBuilder.setLimitResultCountAccuracy(
-			limitResultCountAccuracy);
 		folderSearchFacetDisplayContextBuilder.setLocale(
 			LocaleUtil.getDefault());
 		folderSearchFacetDisplayContextBuilder.setMaxTerms(maxTerms);

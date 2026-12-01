@@ -21,6 +21,7 @@ import com.liferay.portal.search.web.internal.facet.display.context.BucketDispla
 import com.liferay.portal.search.web.internal.tag.facet.configuration.TagFacetPortletInstanceConfiguration;
 import com.liferay.portal.search.web.internal.util.BucketDisplayContextUtil;
 import com.liferay.portal.search.web.internal.util.DisplayContextUtil;
+import com.liferay.portal.search.web.internal.util.LimitResultCountAccuracyUtil;
 import com.liferay.portal.search.web.internal.util.comparator.BucketDisplayContextComparatorFactoryUtil;
 
 import jakarta.portlet.RenderRequest;
@@ -55,7 +56,7 @@ public class AssetTagsSearchFacetDisplayContextBuilder {
 		List<BucketDisplayContext> bucketDisplayContexts =
 			_buildBucketDisplayContexts();
 
-		if (_limitResultCountAccuracy) {
+		if (LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet)) {
 			BucketDisplayContextUtil.hideFrequencies(bucketDisplayContexts);
 		}
 
@@ -103,10 +104,6 @@ public class AssetTagsSearchFacetDisplayContextBuilder {
 
 	public void setFrequencyThreshold(int frequencyThreshold) {
 		_frequencyThreshold = frequencyThreshold;
-	}
-
-	public void setLimitResultCountAccuracy(boolean limitResultCountAccuracy) {
-		_limitResultCountAccuracy = limitResultCountAccuracy;
 	}
 
 	public void setLocale(Locale locale) {
@@ -313,7 +310,8 @@ public class AssetTagsSearchFacetDisplayContextBuilder {
 		}
 
 		String order = BucketDisplayContextUtil.fetchOrder(
-			_limitResultCountAccuracy, _order);
+			LimitResultCountAccuracyUtil.isLimitResultCountAccuracy(_facet),
+			_order);
 
 		if (order != null) {
 			bucketDisplayContexts.sort(
@@ -351,7 +349,6 @@ public class AssetTagsSearchFacetDisplayContextBuilder {
 	private Facet _facet;
 	private boolean _frequenciesVisible;
 	private int _frequencyThreshold;
-	private boolean _limitResultCountAccuracy;
 	private Locale _locale;
 	private int _maxTerms;
 	private String _order;

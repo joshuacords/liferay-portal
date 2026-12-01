@@ -13,7 +13,6 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.json.JSONUtil;
 import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.module.configuration.ConfigurationException;
-import com.liferay.portal.kernel.search.SearchContext;
 import com.liferay.portal.kernel.search.facet.collector.TermCollector;
 import com.liferay.portal.kernel.search.facet.config.FacetConfiguration;
 import com.liferay.portal.kernel.test.ReflectionTestUtil;
@@ -83,8 +82,6 @@ public class CustomFacetDisplayContextBuilderTest
 			true
 		).frequencyThreshold(
 			frequencyThreshold
-		).limitResultCountAccuracy(
-			limitResultCountAccuracy
 		).maxTerms(
 			maxTerms
 		).order(
@@ -110,12 +107,6 @@ public class CustomFacetDisplayContextBuilderTest
 		).when(
 			facet
 		).getFacetConfiguration();
-
-		Mockito.doReturn(
-			new SearchContext()
-		).when(
-			facet
-		).getSearchContext();
 	}
 
 	@Test
@@ -399,7 +390,7 @@ public class CustomFacetDisplayContextBuilderTest
 	public void testLimitResultCountAccuracyWithCustomDateRange()
 		throws Exception {
 
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		String from = "2018-01-01";
 		String to = "2018-01-31";
@@ -447,7 +438,7 @@ public class CustomFacetDisplayContextBuilderTest
 
 	@Test
 	public void testLimitResultCountAccuracyWithDateRange() throws Exception {
-		limitResultCountAccuracy = true;
+		setUpLimitResultCountAccuracy();
 
 		int[] frequencies = {4, 3, 3, 1};
 		String[] terms = {
@@ -665,8 +656,6 @@ public class CustomFacetDisplayContextBuilderTest
 			facet
 		).frequencyThreshold(
 			frequencyThreshold
-		).limitResultCountAccuracy(
-			limitResultCountAccuracy
 		).order(
 			"count:desc"
 		);

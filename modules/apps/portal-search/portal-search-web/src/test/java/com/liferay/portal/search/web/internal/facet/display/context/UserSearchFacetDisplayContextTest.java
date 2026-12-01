@@ -64,8 +64,6 @@ public class UserSearchFacetDisplayContextTest
 		userSearchFacetDisplayContextBuilder.setFrequenciesVisible(true);
 		userSearchFacetDisplayContextBuilder.setFrequencyThreshold(
 			frequencyThreshold);
-		userSearchFacetDisplayContextBuilder.setLimitResultCountAccuracy(
-			limitResultCountAccuracy);
 		userSearchFacetDisplayContextBuilder.setLocale(LocaleUtil.getDefault());
 		userSearchFacetDisplayContextBuilder.setMaxTerms(maxTerms);
 		userSearchFacetDisplayContextBuilder.setOrder(order);
