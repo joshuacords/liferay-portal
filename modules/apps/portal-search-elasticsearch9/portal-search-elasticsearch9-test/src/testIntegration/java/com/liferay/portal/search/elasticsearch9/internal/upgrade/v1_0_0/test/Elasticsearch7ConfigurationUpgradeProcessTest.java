@@ -41,7 +41,7 @@ import org.osgi.service.cm.ConfigurationAdmin;
  */
 @Ignore
 @RunWith(Arquillian.class)
-public class ElasticsearchConfigurationUpgradeProcessTest {
+public class Elasticsearch7ConfigurationUpgradeProcessTest {
 
 	@ClassRule
 	@Rule
@@ -119,7 +119,7 @@ public class ElasticsearchConfigurationUpgradeProcessTest {
 			Assert.assertTrue(
 				logEntryMessage.contains(
 					"Elasticsearch 7 configuration detected. Attempting to " +
-						"migrate properties to Elasticsearch 8."));
+						"migrate properties to Elasticsearch 9."));
 		}
 
 		Configuration configuration = _getConfiguration(
@@ -173,7 +173,7 @@ public class ElasticsearchConfigurationUpgradeProcessTest {
 
 	private static final String _CLASS_NAME_UPGRADE_PROCESS =
 		"com.liferay.portal.search.elasticsearch9.internal.upgrade.v1_0_0." +
-			"ElasticsearchConfigurationUpgradeProcess";
+			"Elasticsearch7ConfigurationUpgradeProcess";
 
 	@Inject
 	private ConfigurationAdmin _configurationAdmin;
