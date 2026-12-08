@@ -54,6 +54,19 @@ public class Elasticsearch8ConfigurationUpgradeProcessTest {
 			ElasticsearchConfiguration.class.getName());
 
 		_originalProperties = configuration.getProperties();
+
+		_updateConfiguration(_CLASS_NAME_ELASTICSEARCH_CONFIGURATION, "beta");
+
+		configuration = _configurationAdmin.getFactoryConfiguration(
+			_CLASS_NAME_ELASTICSEARCH_CONNECTION_CONFIGURATION, "remote",
+			StringPool.QUESTION);
+
+		configuration.update(
+			HashMapDictionaryBuilder.<String, Object>put(
+				"connectionId", "remote"
+			).put(
+				"networkHostAddresses", new String[] {"http://localhost:9201"}
+			).build());
 	}
 
 	@After
@@ -76,28 +89,37 @@ public class Elasticsearch8ConfigurationUpgradeProcessTest {
 
 	@Test
 	public void testUpgrade() throws Exception {
+		_upgrade(_CLASS_NAME_ELASTICSEARCH8_UPGRADE_PROCESS);
+
+		_assertConfigurations();
+
+		Configuration configuration = _getConfiguration(
+			_PID_ELASTICSEARCH_CONNECTION_CONFIGURATION);
+
+		Dictionary<String, Object> properties = configuration.getProperties();
+
+		Assert.assertEquals(
+			"remote", GetterUtil.getString(properties.get("connectionId")));
+		Assert.assertArrayEquals(
+			new String[] {"http://localhost:9201"},
+			GetterUtil.getStringValues(properties.get("networkHostAddresses")));
+	}
+
+	@Test
+	public void testUpgradeWithElasticsearch7Configuration() throws Exception {
 		_updateConfiguration(
 			_CLASS_NAME_ELASTICSEARCH7_CONFIGURATION,
 			RandomTestUtil.randomString());
-		_updateConfiguration(_CLASS_NAME_ELASTICSEARCH_CONFIGURATION, "beta");
-
-		Configuration configuration =
-			_configurationAdmin.getFactoryConfiguration(
-				_CLASS_NAME_ELASTICSEARCH_CONNECTION_CONFIGURATION, "remote",
-				StringPool.QUESTION);
-
-		configuration.update(
-			HashMapDictionaryBuilder.<String, Object>put(
-				"connectionId", "remote"
-			).put(
-				"networkHostAddresses", new String[] {"http://localhost:9201"}
-			).build());
 
 		_upgrade(
 			_CLASS_NAME_ELASTICSEARCH7_UPGRADE_PROCESS,
 			_CLASS_NAME_ELASTICSEARCH8_UPGRADE_PROCESS);
 
-		configuration = _getConfiguration(
+		_assertConfigurations();
+	}
+
+	private void _assertConfigurations() throws Exception {
+		Configuration configuration = _getConfiguration(
 			ElasticsearchConfiguration.class.getName());
 
 		Dictionary<String, Object> properties = configuration.getProperties();
@@ -108,20 +130,10 @@ public class Elasticsearch8ConfigurationUpgradeProcessTest {
 		Assert.assertNull(
 			_configurationAdmin.listConfigurations(
 				StringBundler.concat(
-					"(|(service.pid=", _CLASS_NAME_ELASTICSEARCH_CONFIGURATION,
+					"(|(service.pid=", _CLASS_NAME_ELASTICSEARCH7_CONFIGURATION,
+					")(service.pid=", _CLASS_NAME_ELASTICSEARCH_CONFIGURATION,
 					")(service.factoryPid=",
 					_CLASS_NAME_ELASTICSEARCH_CONNECTION_CONFIGURATION, "))")));
-
-		configuration = _getConfiguration(
-			_PID_ELASTICSEARCH_CONNECTION_CONFIGURATION);
-
-		properties = configuration.getProperties();
-
-		Assert.assertEquals(
-			"remote", GetterUtil.getString(properties.get("connectionId")));
-		Assert.assertArrayEquals(
-			new String[] {"http://localhost:9201"},
-			GetterUtil.getStringValues(properties.get("networkHostAddresses")));
 	}
 
 	private Configuration _getConfiguration(String pid) throws Exception {
